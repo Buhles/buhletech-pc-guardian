@@ -1,0 +1,1 @@
+{"sleep_supported":true,"hibernate_supported":true,"hibernate_enabled":true,"available_states":["Standby (S3)","Hibernate","Hybrid Sleep","Fast Startup"],"power_plan":"Balanced","power_source":"Online","battery":null}

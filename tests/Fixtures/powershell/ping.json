@@ -1,0 +1,1 @@
+{"target":"8.8.8.8","sent":2,"received":2,"loss_percent":0,"min_ms":21,"avg_ms":26,"max_ms":32,"replies":[{"success":true,"status":"Success","address":"8.8.8.8","latency_ms":21},{"success":true,"status":"Success","address":"8.8.8.8","latency_ms":32}]}

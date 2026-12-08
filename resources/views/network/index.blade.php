@@ -82,6 +82,13 @@
 
                 <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-800 pt-4">
                     @if ($adapter['enabled'])
+                        @if ($adapter['wifi_radio'] === 'off')
+                            <x-action-form :action="route('network.wifi')" :fields="['name' => $adapter['name'], 'state' => 'on']" label="Turn Wi-Fi on"
+                                :confirm="'Turn Wi-Fi on for '.$adapter['name'].'?'" busy="Turning on…" />
+                        @elseif ($adapter['wifi_radio'] === 'on')
+                            <x-action-form :action="route('network.wifi')" :fields="['name' => $adapter['name'], 'state' => 'off']" label="Turn Wi-Fi off" variant="neutral"
+                                :confirm="'Turn Wi-Fi off for '.$adapter['name'].'? It disconnects from its wireless network.'" busy="Turning off…" />
+                        @endif
                         <x-action-form :action="route('network.adapter')" :fields="['name' => $adapter['name'], 'action' => 'restart']" label="Restart"
                             :confirm="'Restart '.$adapter['name'].'? The connection drops for a few seconds.'" busy="Restarting…" />
                         <x-action-form :action="route('network.adapter')" :fields="['name' => $adapter['name'], 'action' => 'disable']" label="Disable" variant="danger"

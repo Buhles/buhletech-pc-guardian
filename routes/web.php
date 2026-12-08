@@ -24,6 +24,7 @@ Route::get('/network', [NetworkController::class, 'index'])->name('network');
 Route::post('/network/internet-test', [NetworkController::class, 'internetTest'])->name('network.internet-test');
 Route::post('/network/ping', [NetworkController::class, 'ping'])->name('network.ping');
 Route::post('/network/adapters', [NetworkController::class, 'adapter'])->name('network.adapter');
+Route::post('/network/wifi', [NetworkController::class, 'wifi'])->name('network.wifi');
 
 Route::get('/power', [PowerController::class, 'index'])->name('power');
 Route::post('/power', [PowerController::class, 'perform'])->name('power.perform');

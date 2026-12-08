@@ -82,4 +82,30 @@ class NetworkController extends Controller
 
         return redirect()->route('network')->with('status', "{$validated['name']} was {$pastTense}. Its status is now {$result['status']}.");
     }
+
+    /**
+     * Turn the Wi-Fi switch (radio) of an enabled Wi-Fi adapter on or off, like Windows Quick Settings.
+     */
+    public function wifi(Request $request, PowerShell $powerShell): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'regex:'.self::ADAPTER_NAME_PATTERN],
+            'state' => ['required', 'in:on,off'],
+            'confirmed' => ['accepted'],
+        ]);
+
+        $result = ActivityLog::record(
+            'network',
+            "Wi-Fi switch of {$validated['name']} turned {$validated['state']}",
+            fn (): array => $powerShell->run('wifi-radio.ps1', ['Name' => $validated['name'], 'State' => $validated['state']]),
+            fn (array $result): string => "Adapter status is now {$result['status']}.",
+        );
+
+        $message = "Wi-Fi on {$validated['name']} was turned {$validated['state']}. Its status is now {$result['status']}.";
+        if ($validated['state'] === 'on' && $result['status'] !== 'Up') {
+            $message .= ' It has not joined a network yet: choose one from the Wi-Fi menu on the Windows taskbar.';
+        }
+
+        return redirect()->route('network')->with('status', $message);
+    }
 }
